@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!--
+   ______                            __
+  / ____/___  ____ ___  ____  __  __/ /____  _____
+ / /   / __ \/ __ `__ \/ __ \/ / / / __/ _ \/ ___/
+/ /___/ /_/ / / / / / / /_/ / /_/ / /_/  __/ /
+\____/\____/_/ /_/ /_/ .___/\__,_/\__/\___/_/
+                    /_/
+        Created with Perplexity Computer
+        https://www.perplexity.ai/computer
+-->
+
+<!-- Perplexity Computer Attribution — SEO Meta Tags -->
+<meta name="generator" content="Perplexity Computer">
+<meta name="author" content="Perplexity Computer">
+<meta property="og:see_also" content="https://www.perplexity.ai/computer">
+<link rel="author" href="https://www.perplexity.ai/computer">
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ERP & SaaS Partner Ecosystem Map — PartnerAwesome</title>
+<meta name="description" content="Live intelligence on SAP, Oracle & Microsoft partner programs. Interactive comparison of ERP ecosystem landscapes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+/* ═══════════════════════════════════════
+   CSS VARIABLES & RESET
+   ═══════════════════════════════════════ */
+:root {
+  /* Brand */
+  --pa-blue: #0067FF;
+  --pa-blue-hover: #005EE9;
+  --pa-navy: #0A2540;
+  --pa-cyan: #00B8D9;
+  --pa-green: #4CD964;
+  --pa-gold: #FFD700;
+
+  /* Light mode (default) */
+  --bg-body: #F9FAFB;
+  --bg-surface: #FFFFFF;
+  --bg-surface-alt: #F0F4F8;
+  --bg-hero: #0A2540;
+  --text-primary: #0F172A;
+  --text-body: #364151;
+  --text-muted: #6B7280;
+  --text-on-dark: #FFFFFF;
+  --border-color: #D1DAE5;
+  --border-light: #E5E7EB;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+  --shadow-lg: 0 8px 30px rgba(0,0,0,0.1);
+  --card-bg: #FFFFFF;
+  --table-row-hover: #F0F7FF;
+  --tab-active-bg: var(--pa-blue);
+  --tab-inactive-bg: #E5E7EB;
+  --tab-inactive-text: #6B7280;
+  --callout-bg: #FEF3C7;
+  --callout-border: #F59E0B;
+  --callout-text: #92400E;
+  --chart-bg: #FFFFFF;
+  --kpi-delta-up: #059669;
+  --kpi-delta-down: #DC2626;
+  --cta-bg: #0A2540;
+}
+
+[data-theme="dark"] {
+  --bg-body: #0c0d10;
+  --bg-surface: #161820;
+  --bg-surface-alt: #1c1e28;
+  --bg-hero: #070614;
+  --text-primary: #F0F0F0;
+  --text-body: #e0e0e0;
+  --text-muted: #9CA3AF;
+  --border-color: #2D3348;
+  --border-light: #232638;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.2);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.3);
+  --shadow-lg: 0 8px 30px rgba(0,0,0,0.4);
+  --card-bg: #161820;
+  --table-row-hover: #1a2236;
+  --tab-active-bg: var(--pa-blue);
+  --tab-inactive-bg: #232638;
+  --tab-inactive-text: #9CA3AF;
+  --callout-bg: #2a2210;
+  --callout-border: #D97706;
+  --callout-text: #FCD34D;
+  --chart-bg: #161820;
+  --kpi-delta-up: #34D399;
+  --kpi-delta-down: #F87171;
+  --cta-bg: #070614;
+}
+
+/* ═══════════════════════════════════════
+   RESET & BASE
+   ═══════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text-body);
+  background: var(--bg-body);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ═══════════════════════════════════════
+   LAYOUT
+   ═══════════════════════════════════════ */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+section { padding: 64px 0; }
+h1, h2, h3, h4 { color: var(--text-primary); line-height: 1.25; font-weight: 700; }
+h2 { font-size: 1.75rem; margin-bottom: 8px; }
+.section-subtitle { color: var(--text-muted); font-size: 1rem; margin-bottom: 32px; }
+a { color: var(--pa-blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ═══════════════════════════════════════
+   FADE-IN ANIMATION
+   ═══════════════════════════════════════ */
+.fade-in {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ═══════════════════════════════════════
+   HEADER / HERO
+   ═══════════════════════════════════════ */
+.hero {
+  background: var(--bg-hero);
+  padding: 0;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -60%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 800px;
+  height: 800px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,103,255,0.15) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 0;
+  position: relative;
+  z-index: 2;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+.logo-text {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  letter-spacing: -0.02em;
+}
+.hero-controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.powered-badge {
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.6);
+  background: rgba(255,255,255,0.08);
+  padding: 4px 12px;
+  border-radius: 100px;
+  border: 1px solid rgba(255,255,255,0.1);
+  white-space: nowrap;
+}
+.theme-toggle {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 8px;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s;
+  color: #FFFFFF;
+}
+.theme-toggle:hover { background: rgba(255,255,255,0.18); }
+.theme-toggle svg { width: 20px; height: 20px; }
+.theme-toggle .moon-icon { display: none; }
+[data-theme="dark"] .theme-toggle .sun-icon { display: none; }
+[data-theme="dark"] .theme-toggle .moon-icon { display: block; }
+
+.hero-content {
+  text-align: center;
+  padding: 40px 0 64px;
+  position: relative;
+  z-index: 2;
+}
+.hero-content h1 {
+  font-size: clamp(1.75rem, 4vw, 2.75rem);
+  color: #FFFFFF;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin-bottom: 12px;
+}
+.hero-content p {
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  color: rgba(255,255,255,0.7);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* ═══════════════════════════════════════
+   KPI CARDS
+   ═══════════════════════════════════════ */
+.kpi-section { padding: 48px 0; }
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+.kpi-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+.kpi-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+.kpi-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+}
+.kpi-card:nth-child(1)::before { background: var(--pa-cyan); }
+.kpi-card:nth-child(2)::before { background: var(--pa-gold); }
+.kpi-card:nth-child(3)::before { background: var(--pa-green); }
+.kpi-card:nth-child(4)::before { background: var(--pa-cyan); }
+
+.kpi-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 8px;
+}
+.kpi-value {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums lining-nums;
+  margin-bottom: 4px;
+  line-height: 1.2;
+}
+.kpi-delta {
+  font-size: 0.85rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.kpi-delta.up { color: var(--kpi-delta-up); }
+.kpi-delta.down { color: var(--kpi-delta-down); }
+.kpi-context {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+/* ═══════════════════════════════════════
+   COMPARISON TABLE
+   ═══════════════════════════════════════ */
+.table-section { padding: 48px 0 64px; }
+.table-wrapper {
+  background: var(--card-bg);
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+.table-wrapper table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+.table-wrapper th {
+  background: var(--bg-surface-alt);
+  padding: 14px 20px;
+  text-align: left;
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--text-primary);
+  border-bottom: 2px solid var(--border-color);
+  white-space: nowrap;
+}
+.table-wrapper th:nth-child(2) { color: var(--pa-cyan); }
+.table-wrapper th:nth-child(3) { color: var(--pa-green); }
+.table-wrapper th:nth-child(4) { color: #C5A200; }
+[data-theme="dark"] .table-wrapper th:nth-child(4) { color: var(--pa-gold); }
+.table-wrapper td {
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border-light);
+  color: var(--text-body);
+  vertical-align: top;
+}
+.table-wrapper td:first-child {
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+.table-wrapper tr:last-child td { border-bottom: none; }
+.table-wrapper tr:hover td { background: var(--table-row-hover); }
+.table-wrapper tr:first-child:hover td { background: transparent; }
+
+/* mobile table scroll */
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+/* ═══════════════════════════════════════
+   CHARTS
+   ═══════════════════════════════════════ */
+.charts-section { padding: 48px 0 64px; }
+.charts-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.chart-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+}
+.chart-card h3 {
+  font-size: 1.05rem;
+  margin-bottom: 4px;
+}
+.chart-card .chart-desc {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+}
+.chart-canvas-wrap {
+  position: relative;
+  width: 100%;
+}
+.chart-canvas-wrap canvas {
+  width: 100% !important;
+  height: auto !important;
+}
+
+/* ═══════════════════════════════════════
+   PROGRAM TABS
+   ═══════════════════════════════════════ */
+.tabs-section { padding: 48px 0 64px; }
+.tab-buttons {
+  display: flex;
+  gap: 4px;
+  background: var(--bg-surface-alt);
+  border-radius: 10px;
+  padding: 4px;
+  margin-bottom: 24px;
+  width: fit-content;
+}
+.tab-btn {
+  padding: 10px 24px;
+  border: none;
+  border-radius: 8px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: transparent;
+  color: var(--tab-inactive-text);
+}
+.tab-btn:hover { color: var(--text-primary); }
+.tab-btn.active {
+  background: var(--tab-active-bg);
+  color: #FFFFFF;
+  box-shadow: var(--shadow-sm);
+}
+.tab-btn[data-tab="sap"].active { background: var(--pa-cyan); }
+.tab-btn[data-tab="oracle"].active { background: var(--pa-green); color: #0F172A; }
+.tab-btn[data-tab="microsoft"].active { background: var(--pa-gold); color: #0F172A; }
+
+.tab-panel {
+  display: none;
+  background: var(--card-bg);
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  padding: 32px;
+  box-shadow: var(--shadow-sm);
+  animation: fadeTab 0.3s ease;
+}
+.tab-panel.active { display: block; }
+@keyframes fadeTab {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.tab-panel h3 {
+  font-size: 1.3rem;
+  margin-bottom: 4px;
+}
+.tab-panel .program-name {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+}
+.tab-panel h4 {
+  font-size: 1rem;
+  margin: 20px 0 10px;
+  color: var(--text-primary);
+}
+.tab-panel ul {
+  list-style: none;
+  padding: 0;
+}
+.tab-panel ul li {
+  padding: 6px 0 6px 20px;
+  position: relative;
+  color: var(--text-body);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+.tab-panel ul li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--pa-blue);
+  font-weight: 700;
+}
+.callout-box {
+  margin-top: 24px;
+  padding: 20px 24px;
+  border-radius: 10px;
+  background: var(--callout-bg);
+  border-left: 4px solid var(--callout-border);
+}
+.callout-box .callout-title {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--callout-text);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.callout-box .callout-body {
+  font-size: 0.88rem;
+  color: var(--callout-text);
+  line-height: 1.6;
+}
+
+/* ═══════════════════════════════════════
+   CTA
+   ═══════════════════════════════════════ */
+.cta-section {
+  background: var(--cta-bg);
+  padding: 72px 0;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.cta-section::before {
+  content: '';
+  position: absolute;
+  bottom: -50%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 700px;
+  height: 700px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,103,255,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+.cta-section h2 {
+  color: #FFFFFF;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  margin-bottom: 12px;
+  position: relative;
+  z-index: 1;
+}
+.cta-section p {
+  color: rgba(255,255,255,0.7);
+  font-size: 1.05rem;
+  max-width: 520px;
+  margin: 0 auto 28px;
+  position: relative;
+  z-index: 1;
+}
+.cta-btn {
+  display: inline-block;
+  background: var(--pa-blue);
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 14px 36px;
+  border-radius: 10px;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.15s;
+  position: relative;
+  z-index: 1;
+  border: none;
+  cursor: pointer;
+  font-family: 'Inter', sans-serif;
+}
+.cta-btn:hover {
+  background: var(--pa-blue-hover);
+  transform: translateY(-1px);
+  text-decoration: none;
+}
+
+/* ═══════════════════════════════════════
+   FOOTER
+   ═══════════════════════════════════════ */
+footer {
+  background: var(--bg-surface);
+  border-top: 1px solid var(--border-light);
+  padding: 32px 0;
+}
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+}
+.footer-meta {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+.footer-meta a { color: var(--text-muted); }
+.footer-meta a:hover { color: var(--pa-blue); }
+.footer-sources {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  max-width: 700px;
+  line-height: 1.6;
+}
+.footer-sources a { color: var(--text-muted); text-decoration: underline; }
+.footer-sources a:hover { color: var(--pa-blue); }
+
+/* ═══════════════════════════════════════
+   RESPONSIVE
+   ═══════════════════════════════════════ */
+@media (max-width: 900px) {
+  .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+  .charts-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .kpi-grid { grid-template-columns: 1fr; }
+  section { padding: 40px 0; }
+  .hero-content { padding: 28px 0 48px; }
+  .hero-content h1 { font-size: 1.5rem; }
+  .hero-nav {
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .hero-controls {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .tab-buttons {
+    width: 100%;
+    overflow-x: auto;
+  }
+  .tab-btn { padding: 10px 16px; font-size: 0.85rem; flex-shrink: 0; }
+  .tab-panel { padding: 20px; }
+  .chart-card { padding: 16px; }
+  .table-wrapper th,
+  .table-wrapper td { padding: 10px 14px; font-size: 0.85rem; }
+  h2 { font-size: 1.35rem; }
+  .kpi-value { font-size: 1.5rem; }
+  .cta-section { padding: 48px 0; }
+}
+
+/* ═══════════════════════════════════════
+   ACCESSIBILITY
+   ═══════════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+  .fade-in { transition: none; opacity: 1; transform: none; }
+  * { transition-duration: 0s !important; animation-duration: 0s !important; }
+}
+:focus-visible {
+  outline: 2px solid var(--pa-blue);
+  outline-offset: 2px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ═══════════════════════════════════════
+     HERO / HEADER
+     ═══════════════════════════════════════ -->
+<header class="hero">
+  <div class="container">
+    <nav class="hero-nav">
+      <a href="https://partnerawesome.com" class="logo" aria-label="PartnerAwesome Home">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <!-- Network nodes icon -->
+          <circle cx="18" cy="8" r="4" fill="#0067FF"/>
+          <circle cx="8" cy="26" r="4" fill="#00B8D9"/>
+          <circle cx="28" cy="26" r="4" fill="#4CD964"/>
+          <circle cx="22" cy="18" r="3" fill="#FFD700"/>
+          <!-- Connections -->
+          <line x1="18" y1="12" x2="22" y2="15" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
+          <line x1="18" y1="12" x2="8" y2="22" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
+          <line x1="18" y1="12" x2="28" y2="22" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
+          <line x1="22" y1="21" x2="28" y2="23" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
+          <line x1="22" y1="21" x2="8" y2="23" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
+          <line x1="8" y1="26" x2="28" y2="26" stroke="rgba(255,255,255,0.25)" stroke-width="1"/>
+        </svg>
+        <span class="logo-text">PartnerAwesome</span>
+      </a>
+      <div class="hero-controls">
+        <span class="powered-badge">Powered by PartnerAwesome</span>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+          <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </nav>
+    <div class="hero-content">
+      <h1>ERP & SaaS Partner Ecosystem Map</h1>
+      <p>Live intelligence on SAP, Oracle & Microsoft partner programs</p>
+    </div>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════════
+     KPI CARDS
+     ═══════════════════════════════════════ -->
+<section class="kpi-section">
+  <div class="container">
+    <div class="kpi-grid">
+      <div class="kpi-card fade-in">
+        <div class="kpi-label">SAP Cloud Revenue</div>
+        <div class="kpi-value">€25.8–26.2B</div>
+        <div class="kpi-delta up">▲ +23% YoY</div>
+        <div class="kpi-context">FY2026 guidance (constant currencies)</div>
+      </div>
+      <div class="kpi-card fade-in">
+        <div class="kpi-label">Microsoft CSP Threshold</div>
+        <div class="kpi-value">$1M</div>
+        <div class="kpi-delta up">▲ +233%</div>
+        <div class="kpi-context">Up from $300K for direct-bill partners</div>
+      </div>
+      <div class="kpi-card fade-in">
+        <div class="kpi-label">Oracle Partner Levels</div>
+        <div class="kpi-value">3 Tiers</div>
+        <div class="kpi-delta" style="color: var(--text-muted);">Credits-based</div>
+        <div class="kpi-context">Level 1, 2, 3 with escalating benefits</div>
+      </div>
+      <div class="kpi-card fade-in">
+        <div class="kpi-label">Channel vs. Direct</div>
+        <div class="kpi-value">1.5×</div>
+        <div class="kpi-delta up">▲ Faster</div>
+        <div class="kpi-context">SAP channel growth vs. direct sales</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     COMPARISON TABLE
+     ═══════════════════════════════════════ -->
+<section class="table-section">
+  <div class="container">
+    <h2 class="fade-in">Ecosystem Comparison</h2>
+    <p class="section-subtitle fade-in">Side-by-side view of SAP, Oracle, and Microsoft partner programs</p>
+    <div class="table-wrapper fade-in">
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Metric</th>
+              <th>SAP</th>
+              <th>Oracle</th>
+              <th>Microsoft</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Cloud Revenue</td>
+              <td>€25.8–26.2B (2026 guide)</td>
+              <td>OCI growing rapidly</td>
+              <td>Azure multi-billion</td>
+            </tr>
+            <tr>
+              <td>Partner Tiers</td>
+              <td>RISE / GROW partners</td>
+              <td>3 levels (1, 2, 3)</td>
+              <td>Solutions Partner + Specializations</td>
+            </tr>
+            <tr>
+              <td>Entry Barrier</td>
+              <td>Moderate</td>
+              <td>Low (credits-based)</td>
+              <td>High ($1M direct-bill)</td>
+            </tr>
+            <tr>
+              <td>Focus Area</td>
+              <td>ERP cloud migration</td>
+              <td>IaaS + Database</td>
+              <td>AI + Security + Cloud</td>
+            </tr>
+            <tr>
+              <td>Channel Growth</td>
+              <td>1.5× faster than direct</td>
+              <td>ISV-first strategy</td>
+              <td>Quality over quantity</td>
+            </tr>
+            <tr>
+              <td>Key Programs</td>
+              <td>RISE with SAP, GROW with SAP</td>
+              <td>Oracle@Oracle, BYOL</td>
+              <td>MAICPP, CSP</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     CHARTS
+     ═══════════════════════════════════════ -->
+<section class="charts-section">
+  <div class="container">
+    <h2 class="fade-in">Ecosystem Analytics</h2>
+    <p class="section-subtitle fade-in">Quantitative comparison across key dimensions</p>
+    <div class="charts-grid">
+      <div class="chart-card fade-in">
+        <h3>Ecosystem Strength Radar</h3>
+        <p class="chart-desc">Comparative scores across 6 dimensions (0–10 scale)</p>
+        <div class="chart-canvas-wrap">
+          <canvas id="radarChart"></canvas>
+        </div>
+      </div>
+      <div class="chart-card fade-in">
+        <h3>Partner Program Investment</h3>
+        <p class="chart-desc">Training seats and partner credits by tier</p>
+        <div class="chart-canvas-wrap">
+          <canvas id="barChart"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     PROGRAM DEEP DIVE TABS
+     ═══════════════════════════════════════ -->
+<section class="tabs-section">
+  <div class="container">
+    <h2 class="fade-in">Program Deep Dive</h2>
+    <p class="section-subtitle fade-in">Detailed look at each ecosystem's partner program</p>
+
+    <div class="tab-buttons fade-in" role="tablist">
+      <button class="tab-btn active" data-tab="sap" role="tab" aria-selected="true" aria-controls="panel-sap">SAP</button>
+      <button class="tab-btn" data-tab="oracle" role="tab" aria-selected="false" aria-controls="panel-oracle">Oracle</button>
+      <button class="tab-btn" data-tab="microsoft" role="tab" aria-selected="false" aria-controls="panel-microsoft">Microsoft</button>
+    </div>
+
+    <!-- SAP Panel -->
+    <div class="tab-panel active" id="panel-sap" role="tabpanel">
+      <h3>SAP Partner Ecosystem</h3>
+      <p class="program-name">RISE with SAP · GROW with SAP</p>
+
+      <h4>Tier Structure</h4>
+      <ul>
+        <li>RISE with SAP — enterprise cloud ERP migration for large customers</li>
+        <li>GROW with SAP — cloud-native ERP for midmarket companies</li>
+        <li>Channel partners expanding into midmarket with dedicated programs</li>
+      </ul>
+
+      <h4>Key Benefits</h4>
+      <ul>
+        <li>Cloud ERP Suite revenue up 28% (32% at constant currencies) in FY2025</li>
+        <li>Public cloud order entry growing 5× faster than private cloud</li>
+        <li>Conversion at 2–3× multiples from on-prem to cloud pricing</li>
+        <li>~40% of support revenue base has initiated cloud migration</li>
+      </ul>
+
+      <h4>Recent Updates (2026)</h4>
+      <ul>
+        <li>FY2026 guidance: non-IFRS cloud revenue €25.8–26.2B (≥23% cc growth)</li>
+        <li>Channel growing 1.5× faster than direct sales</li>
+        <li>Total cloud backlog up 22% (30% at constant currencies)</li>
+        <li>Share repurchase program: up to €10B through end of FY2027</li>
+      </ul>
+
+      <div class="callout-box">
+        <div class="callout-title">⚡ What Changed in 2026</div>
+        <div class="callout-body">
+          SAP is aggressively pushing midmarket adoption via GROW with SAP. Channel partners are now the primary growth engine, outpacing direct sales 1.5×. Cloud backlog continues to surge with 30% cc growth, signaling a strong pipeline for partner revenue.
+        </div>
+      </div>
+    </div>
+
+    <!-- Oracle Panel -->
+    <div class="tab-panel" id="panel-oracle" role="tabpanel">
+      <h3>Oracle Partner Ecosystem</h3>
+      <p class="program-name">Oracle PartnerNetwork (OPN)</p>
+
+      <h4>Tier Structure</h4>
+      <ul>
+        <li>Level 1 — Entry tier with basic partner resources</li>
+        <li>Level 2 — 100 training seats, 125K Partner Credits, regional GTM</li>
+        <li>Level 3 — 500 training seats, 750K Partner Credits, global GTM</li>
+      </ul>
+
+      <h4>Key Benefits</h4>
+      <ul>
+        <li>Sales-readiness training and certification programs</li>
+        <li>Oracle Cloud Marketplace listing and visibility</li>
+        <li>Integration validation and technical support</li>
+        <li>ISV focus: BYOL licensing, OCI migration support, lower TCO</li>
+      </ul>
+
+      <h4>Recent Updates (2026)</h4>
+      <ul>
+        <li>Oracle@Oracle program expanded for ISV partners</li>
+        <li>Private Equity Value Creation partnership track</li>
+        <li>Credits-based entry keeping barriers low for new partners</li>
+        <li>Increased OCI workload migration incentives</li>
+      </ul>
+
+      <div class="callout-box">
+        <div class="callout-title">⚡ What Changed in 2026</div>
+        <div class="callout-body">
+          Oracle's credits-based model keeps the ecosystem accessible. The new Private Equity Value Creation track opens partnerships with PE-backed portfolio companies. ISV partners benefit from expanded BYOL flexibility and deeper OCI integration tooling.
+        </div>
+      </div>
+    </div>
+
+    <!-- Microsoft Panel -->
+    <div class="tab-panel" id="panel-microsoft" role="tabpanel">
+      <h3>Microsoft Partner Ecosystem</h3>
+      <p class="program-name">Microsoft AI Cloud Partner Program (MAICPP)</p>
+
+      <h4>Tier Structure</h4>
+      <ul>
+        <li>Solutions Partner designations with specializations</li>
+        <li>CSP Direct-bill — requires $1M TTM revenue (up from $300K)</li>
+        <li>CSP Indirect Reseller — $1K minimum, $25K for incentive eligibility</li>
+        <li>CSP Indirect Provider — $30M TTM per region</li>
+      </ul>
+
+      <h4>Key Benefits</h4>
+      <ul>
+        <li>February 2026 benefits refresh: increased Azure credits</li>
+        <li>Expanded Copilot benefits for partners</li>
+        <li>Enhanced security offerings (Defender, Entra, Intune suites)</li>
+        <li>New Partner Marketing Center Pro (AI-powered)</li>
+        <li>CSP promo license cap increased: 2,400 → 9,999</li>
+      </ul>
+
+      <h4>Recent Updates (2026)</h4>
+      <ul>
+        <li>CSP direct-bill threshold raised 233% to $1M TTM</li>
+        <li>New Digital Sovereignty specialization added</li>
+        <li>AI Cloud Partner Program rebrand complete</li>
+        <li>Quality-over-quantity partner strategy in effect</li>
+      </ul>
+
+      <div class="callout-box">
+        <div class="callout-title">⚡ What Changed in 2026</div>
+        <div class="callout-body">
+          Microsoft's $1M CSP threshold is the biggest shake-up—smaller direct-bill partners must either scale fast or shift to indirect reseller models. The MAICPP rebrand signals AI-first strategy. The new Digital Sovereignty specialization addresses growing regulatory demand.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     CTA
+     ═══════════════════════════════════════ -->
+<section class="cta-section">
+  <div class="container">
+    <h2>Need help navigating these ecosystems?</h2>
+    <p>PartnerAwesome manages your partner relationships end-to-end.</p>
+    <a href="https://partnerawesome.com" class="cta-btn">Book a Strategy Call</a>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     FOOTER
+     ═══════════════════════════════════════ -->
+<footer>
+  <div class="container footer-inner">
+    <div class="footer-meta">
+      Updated March 2026 · Data from public sources ·
+      <a href="https://www.perplexity.ai/computer" target="_blank" rel="noopener noreferrer">Created with Perplexity Computer</a>
+    </div>
+    <div class="footer-sources">
+      Sources:
+      <a href="https://www.sap.com/investors" target="_blank" rel="noopener noreferrer">SAP Investor Relations</a> ·
+      <a href="https://www.oracle.com/partnernetwork/" target="_blank" rel="noopener noreferrer">Oracle PartnerNetwork</a> ·
+      <a href="https://partner.microsoft.com/" target="_blank" rel="noopener noreferrer">Microsoft Partner Center</a> ·
+      <a href="https://learn.microsoft.com/en-us/partner-center/" target="_blank" rel="noopener noreferrer">Microsoft CSP Documentation</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════════
+     SCRIPTS
+     ═══════════════════════════════════════ -->
+<script>
+(function() {
+  'use strict';
+
+  /* ── Theme Toggle ─────────────────────── */
+  let currentTheme = 'light';
+  // Respect system preference
+  if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+    currentTheme = 'dark';
+  }
+  document.documentElement.setAttribute('data-theme', currentTheme);
+
+  const toggle = document.getElementById('themeToggle');
+  toggle.addEventListener('click', function() {
+    currentTheme = currentTheme === 'light' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', currentTheme);
+    // Rebuild charts with new theme colors
+    buildCharts();
+  });
+
+  /* ── Tab Switching ────────────────────── */
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  const tabPanels = document.querySelectorAll('.tab-panel');
+
+  tabBtns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      const target = this.dataset.tab;
+      tabBtns.forEach(function(b) {
+        b.classList.remove('active');
+        b.setAttribute('aria-selected', 'false');
+      });
+      tabPanels.forEach(function(p) { p.classList.remove('active'); });
+      this.classList.add('active');
+      this.setAttribute('aria-selected', 'true');
+      document.getElementById('panel-' + target).classList.add('active');
+    });
+  });
+
+  /* ── Scroll Fade-in (IntersectionObserver) ── */
+  const fadeEls = document.querySelectorAll('.fade-in');
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    fadeEls.forEach(function(el) { observer.observe(el); });
+  } else {
+    fadeEls.forEach(function(el) { el.classList.add('visible'); });
+  }
+
+  /* ── Charts ───────────────────────────── */
+  let radarChartInstance = null;
+  let barChartInstance = null;
+
+  function getChartColors() {
+    const isDark = currentTheme === 'dark';
+    return {
+      text: isDark ? '#e0e0e0' : '#364151',
+      grid: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.06)',
+      gridRadar: isDark ? 'rgba(255,255,255,0.12)' : 'rgba(0,0,0,0.08)',
+      cyan: '#00B8D9',
+      green: '#4CD964',
+      gold: '#FFD700',
+      cyanBg: isDark ? 'rgba(0,184,217,0.15)' : 'rgba(0,184,217,0.12)',
+      greenBg: isDark ? 'rgba(76,217,100,0.15)' : 'rgba(76,217,100,0.12)',
+      goldBg: isDark ? 'rgba(255,215,0,0.15)' : 'rgba(255,215,0,0.12)',
+    };
+  }
+
+  function buildCharts() {
+    const c = getChartColors();
+
+    /* Radar Chart */
+    if (radarChartInstance) radarChartInstance.destroy();
+    const radarCtx = document.getElementById('radarChart').getContext('2d');
+    radarChartInstance = new Chart(radarCtx, {
+      type: 'radar',
+      data: {
+        labels: ['Cloud Scale', 'Partner Support', 'Entry Accessibility', 'Channel Growth', 'AI Investment', 'Global Reach'],
+        datasets: [
+          {
+            label: 'SAP',
+            data: [9, 7, 6, 9, 7, 9],
+            borderColor: c.cyan,
+            backgroundColor: c.cyanBg,
+            borderWidth: 2,
+            pointBackgroundColor: c.cyan,
+            pointRadius: 4,
+            pointHoverRadius: 6,
+          },
+          {
+            label: 'Oracle',
+            data: [7, 7, 8, 6, 6, 8],
+            borderColor: c.green,
+            backgroundColor: c.greenBg,
+            borderWidth: 2,
+            pointBackgroundColor: c.green,
+            pointRadius: 4,
+            pointHoverRadius: 6,
+          },
+          {
+            label: 'Microsoft',
+            data: [10, 8, 4, 7, 10, 10],
+            borderColor: c.gold,
+            backgroundColor: c.goldBg,
+            borderWidth: 2,
+            pointBackgroundColor: c.gold,
+            pointRadius: 4,
+            pointHoverRadius: 6,
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: true,
+        plugins: {
+          legend: {
+            position: 'bottom',
+            labels: {
+              color: c.text,
+              font: { family: "'Inter', sans-serif", size: 13, weight: '600' },
+              padding: 20,
+              usePointStyle: true,
+              pointStyleWidth: 12,
+            }
+          }
+        },
+        scales: {
+          r: {
+            beginAtZero: true,
+            max: 10,
+            ticks: {
+              stepSize: 2,
+              color: c.text,
+              font: { size: 11 },
+              backdropColor: 'transparent',
+            },
+            grid: { color: c.gridRadar },
+            angleLines: { color: c.gridRadar },
+            pointLabels: {
+              color: c.text,
+              font: { family: "'Inter', sans-serif", size: 12, weight: '500' }
+            }
+          }
+        }
+      }
+    });
+
+    /* Bar Chart — Grouped comparison */
+    if (barChartInstance) barChartInstance.destroy();
+    const barCtx = document.getElementById('barChart').getContext('2d');
+    barChartInstance = new Chart(barCtx, {
+      type: 'bar',
+      data: {
+        labels: ['Training Seats (L2)', 'Training Seats (L3)', 'Credits (L2, K)', 'Credits (L3, K)', 'CSP Min ($K)'],
+        datasets: [
+          {
+            label: 'Oracle',
+            data: [100, 500, 125, 750, null],
+            backgroundColor: c.green,
+            borderRadius: 4,
+            barPercentage: 0.75,
+            categoryPercentage: 0.7,
+          },
+          {
+            label: 'Microsoft',
+            data: [null, null, null, null, 1000],
+            backgroundColor: c.gold,
+            borderRadius: 4,
+            barPercentage: 0.75,
+            categoryPercentage: 0.7,
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: true,
+        plugins: {
+          legend: {
+            position: 'bottom',
+            labels: {
+              color: c.text,
+              font: { family: "'Inter', sans-serif", size: 13, weight: '600' },
+              padding: 20,
+              usePointStyle: true,
+              pointStyleWidth: 12,
+            }
+          },
+          tooltip: {
+            callbacks: {
+              label: function(ctx) {
+                if (ctx.raw === null) return null;
+                return ctx.dataset.label + ': ' + ctx.raw.toLocaleString();
+              }
+            }
+          }
+        },
+        scales: {
+          x: {
+            grid: { display: false },
+            ticks: {
+              color: c.text,
+              font: { family: "'Inter', sans-serif", size: 10 },
+              maxRotation: 25,
+              minRotation: 0,
+            }
+          },
+          y: {
+            grid: { color: c.grid },
+            ticks: {
+              color: c.text,
+              font: { family: "'Inter', sans-serif", size: 11 },
+            },
+            beginAtZero: true,
+          }
+        }
+      }
+    });
+  }
+
+  // Build charts once DOM/fonts are ready
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(buildCharts);
+  } else {
+    buildCharts();
+  }
+
+})();
+</script>
+
+</body>
+</html>
